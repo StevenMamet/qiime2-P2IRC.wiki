@@ -31,14 +31,14 @@ Read in the qiime2 biom file you created earlier.
 
 `canola.biom <- read_biom("/Users/sdmamet/Dropbox/CFREF Work/SteveM/2019_bootcamp/canola/deblur_output_exported/qiime2-canola.biom")`
 
-##### Process the abundance information
+#### Process the abundance information
 
 ``
 abundance <- data.frame(as.matrix(biom_data(canola.biom)), stringsAsFactors = F)
 can.asv <- abundance
 ``
 
-##### Process the taxonomic information
+#### Process the taxonomic information
 
 ````````
 taxonomy <- observation_metadata(canola.biom)
@@ -79,7 +79,7 @@ can.tax <- as.matrix(can.tax)                                   # Convert to mat
 row.names(can.tax) <- row.names(abundance)
 ```````
 
-##### Process sample information
+#### Process sample information
 
 ````
 can.sam <- sample_metadata(canola.biom)
@@ -109,7 +109,7 @@ identical(rownames(can.asv),rownames(can.tax))
 identical(names(can.asv),rownames(can.sam))
 `
 
-##### Make phyloseq class and complete additional processing. Double check to see if the taxonomy columns are capitalized or not. This will affect the coding below.
+#### Make phyloseq class and complete additional processing. Double check to see if the taxonomy columns are capitalized or not. This will affect the coding below.
 
 ````````
 can_all.asv <- phyloseq(otu_table(can.asv, taxa_are_rows = TRUE), sample_data(can.sam), tax_table(can.tax))
