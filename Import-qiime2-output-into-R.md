@@ -156,4 +156,3 @@ can_all.genus.asv <- data.frame(can_all.genus@otu_table)
 can_all.genus.tax <- as.matrix(can_all.genus@tax_table)
 can_all.genus.sam <- data.frame(can_all.genus@sam_data)
 ````
-
